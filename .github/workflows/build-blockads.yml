@@ -57,7 +57,6 @@ jobs:
             --src _tmp-src/blockAds.plugin \
             --out "$OUT_FILE" \
             --raw-url "$RAW" \
-            --date "$TS" \
             --min-rules 2000 \
             --min-scripts 200 \
             --min-hosts 800 \
