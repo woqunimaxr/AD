@@ -107,8 +107,8 @@
 
 # ============================================================
 # 由 Loon 插件自动转换  blockAds.plugin
-# 规则 2966 条 / 脚本 222 条 / MITM 主机 967 个
-# 未能映射被丢弃 0 项（明细见文件末尾注释）
+# 规则 2965 条 / 脚本 222 条 / MITM 主机 967 个
+# 未能映射被丢弃 2 项（明细见文件末尾注释）
 # ============================================================
 
 [URL Rewrite]
@@ -3661,8 +3661,7 @@ DOMAIN-SUFFIX,log.aliyuncs.com,REJECT
 DOMAIN-SUFFIX,zlsdk.1rtb.net,REJECT
 DOMAIN-SUFFIX,cdntips.net,REJECT
 DOMAIN-SUFFIX,tfogc.com,REJECT
-#DOMAIN-KEYWORD, volc, REJECT
-AND,((NOT,((DOMAIN,volcengine-kdocs-cache.wpscdn.cn))), (NOT,((DOMAIN,vod-settings.volcvod.com))), (NOT,((DOMAIN,volcengine-kdocs-cache.wpscdn.cn))), (OR,((DOMAIN-KEYWORD,volc)))), REJECT
+#AND,((NOT,((DOMAIN,volcengine-kdocs-cache.wpscdn.cn))), (NOT,((DOMAIN,vod-settings.volcvod.com))), (NOT,((DOMAIN,volcengine-kdocs-cache.wpscdn.cn))), (OR,((DOMAIN-KEYWORD,volc)))), REJECT
 DOMAIN-KEYWORD,umeng,REJECT
 DOMAIN-SUFFIX,1a-1791.com,REJECT
 DOMAIN-SUFFIX,rumble.com,REJECT
@@ -5623,7 +5622,6 @@ http-response (?i)^https?://capi\.lkcoffee\.com/resource/m/sys/app/adposNew /\{.
 http-response (?i)^https?://m\.lkcoffee\.com/ecapi/resource/m/member/exchange/page /\{.+\}/ {"status":"SUCCESS"}
 http-response (?i)^https?://m\.lkcoffee\.com/capi/resource/m/growUp/main /"popTitle":".+?"/ "popTitle":""
 http-response (?i)^https?://dyncdn\.me/static/\d{0,2}/js/showads\.js$ /true/ false
-http-response-jq (?i)^https://www\.tailgdd\.com/v8/smart/app/config/get$ '.data = {}'
 http-response (?i)^https?://tft-app\.cdtft\.cn/gateway-customer/tftapp/tft-ams/api/appAd /officialAdvertResultVo/ fmz200
 http-response ^https?://chl\.tf\.cn/channelmg/sys/socso/order/queryOrderInfo /imgUrl/ fmz200
 http-response (?i)^https?://client\.tujia\.com/bnbapp-node/app/portal/getportalconfig/bnb/v2 /"banners":\[.+\],/ "banners":[],
@@ -5657,7 +5655,6 @@ http-response-jq (?i)^https?://oneapp-api\.faw-vw\.com/content/booth/getBoothLis
 http-response-jq (?i)^https?://oneapp-api\.faw-vw\.com/content/(customize/getCustomizePageName|recommend/getRecommendInfoFlows|activity/getSquareActivityList|theme/getThemeList|post/getPostsByTags|evaluate/getEvaluateCards)/v1\?.* '. = { returnStatus: "SUCCEED", hasMore: false, data: [] }'
 http-response-jq (?i)^https?://oneapp-api\.faw-vw\.com/content/(collection/getCollectionList)/v1\?.* '. = { returnStatus: "SUCCEED", hasMore: false, data: {} }'
 http-response-jq (?i)http://.+\.gamersky.com/.+/lists/getListElements '.listElements |= map(select(has("adCategory") | not))'
-http-response-jq (?i)^https?://portal\.zjzwfw\.gov\.cn/app_api/appHome/selectStartPic '.data = {}'
 http-response (?i)^https?://app-izz\.zhengzhou\.gov\.cn:10019/bizgw/gateway\.do /"imgUrl19_5x9":".+?"/ "imgUrl19_5x9":""
 http-response (?i)^https://api\.zhihu\.com/search/recommend_query/v2\? /"recommend_queries":\{.+\}/ "recommend_queries":{}
 http-response (?i)^https?://app\.zhuanzhuan\.com/zz/v2/zzinfoshow/getfeedflowinfo\? /userRed/ fmz200
@@ -6353,3 +6350,7 @@ hostname = %APPEND% gab.122.gov.cn, ad.12306.cn, api.21jingji.com, tianqi.2345.c
 
 # ------- 策略字段已修正（Surge 模块内只允许内置策略）-------
 # 策略修正: DOMAIN,bsbsb.top,PROXY -> 策略 PROXY 改为 REJECT
+
+# ---------------- 以下条目无 Surge 等价语法，已丢弃 ----------------
+# [Rewrite/response] 无 Surge 等价动作: response.json.replace("data", {})
+# [Rewrite/response] 无 Surge 等价动作: response.json.replace("data", {})
