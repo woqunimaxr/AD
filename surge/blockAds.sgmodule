@@ -4420,7 +4420,6 @@ DOMAIN-SUFFIX,z1.zedo.com,REJECT
 (?i)^https?://api\.caijingmobile\.com/(ad|advert)/ data-type=text data="" status-code=404
 (?i)^https?://api3\.cls\.cn/v1/boot/ad data-type=text data="" status-code=404
 (?i)^https?://api\.caiyunapp\.com/v1/activity data-type=base64 data="e30=" status-code=200
-(?i)^https?://wrapper\.cyapi\.cn/v1/activity\? data-type=file data="https://raw.githubusercontent.com/Keywos/rule/main/mocks/caiyun.json" status-code=200
 (?i)^https?://cn-acs\.m\.cainiao\.com/gw/mtop\.cainiao\.adkeyword\.get\.cn data-type=base64 data="e30=" status-code=200
 (?i)^https?://cn-acs\.m\.cainiao\.com/gw/mtop\.cainiao\.cncommunity\.my\.station\.query\.cn data-type=base64 data="e30=" status-code=200
 (?i)^https?://cn-acs\.m\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(batch\.show\.v2|index)\.cn data-type=base64 data="e30=" status-code=200
@@ -6179,27 +6178,27 @@ dict-youdao-ad = type=http-response,pattern=(?i)^https?://dict\.youdao\.com/(hom
 # > 网易云音乐
 # hostname = interface.music.163.com, interface3.music.163.com, ipv4.music.163.com, interface9.music.163.com
 # mian | 热推、有话想说、分享一下、歌曲下的祝福等小提示去除 ｜ 评论区 乐迷、星评等级 关注 等 图标去除
-wyres = type=http-response,pattern=(?i)^https?://(ipv4|interface\d?)\.music\.163\.com/x?e?api/(batch|v\d/resource/comment/floor/get),script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js,timeout=20,requires-body=true,binary-body-mode=true
+wyy = type=http-response,pattern=(?i)^https?://(ipv4|interface\d?)\.music\.163\.com/x?e?api/(batch|v\d/resource/comment/floor/get),script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js,timeout=20,requires-body=true,binary-body-mode=true
 
 # 伪vip
-#http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/(music-vip-membership\/client\/vip\/info|vipnewcenter\/app\/resource\/newaccountpage) script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20, tag=ne_vip
+#http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/(music-vip-membership\/client\/vip\/info|vipnewcenter\/app\/resource\/newaccountpage) script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20, tag=ne_vip
 
 # tab
-wyres2 = type=http-response,pattern=(?i)^https?://(ipv4|interface\d?)\.music\.163\.com/x?e?api/link/home/framework/tab,script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js,timeout=20,requires-body=true,binary-body-mode=true,argument="{\"MY\":{{{网易云-隐藏漫游标签}}},\"DT\":{{{网易云-隐藏笔记标签}}},\"FX\":{{{网易云-隐藏发现标签}}}}"
+wyy2 = type=http-response,pattern=(?i)^https?://(ipv4|interface\d?)\.music\.163\.com/x?e?api/link/home/framework/tab,script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js,timeout=20,requires-body=true,binary-body-mode=true,argument="{\"MY\":{{{网易云-隐藏漫游标签}}},\"DT\":{{{网易云-隐藏笔记标签}}},\"FX\":{{{网易云-隐藏发现标签}}}}"
 # 推荐 | home | 主页
-wyres3 = type=http-response,pattern=(?i)^https?://(ipv4|interface\d?)\.music\.163\.com/x?e?api/(homepage/block/page|link/page/rcmd/(resource/show|block/resource/multi/refresh)),script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js,timeout=20,requires-body=true,binary-body-mode=true,argument="{\"PRGG\":{{{网易云-隐藏问候语}}},\"PRRK\":{{{网易云-隐藏排行榜}}},\"PRDRD\":{{{网易云-隐藏每日推荐}}},\"PRSCVPT\":{{{网易云-隐藏推荐歌单}}},\"PRST\":{{{网易云-隐藏最近常听}}},\"PRRR\":{{{网易云-隐藏雷达歌单}}},\"HMPR\":{{{网易云-隐藏音乐合伙人}}},\"PRMST\":{{{网易云-隐藏专属推荐}}},\"PRCN\":{{{网易云-隐藏你的歌单}}}}"
+wyy3 = type=http-response,pattern=(?i)^https?://(ipv4|interface\d?)\.music\.163\.com/x?e?api/(homepage/block/page|link/page/rcmd/(resource/show|block/resource/multi/refresh)),script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js,timeout=20,requires-body=true,binary-body-mode=true,argument="{\"PRGG\":{{{网易云-隐藏问候语}}},\"PRRK\":{{{网易云-隐藏排行榜}}},\"PRDRD\":{{{网易云-隐藏每日推荐}}},\"PRSCVPT\":{{{网易云-隐藏推荐歌单}}},\"PRST\":{{{网易云-隐藏最近常听}}},\"PRRR\":{{{网易云-隐藏雷达歌单}}},\"HMPR\":{{{网易云-隐藏音乐合伙人}}},\"PRMST\":{{{网易云-隐藏专属推荐}}},\"PRCN\":{{{网易云-隐藏你的歌单}}}}"
 
 # 发现
-wyres4 = type=http-response,pattern=(?i)^https?://(ipv4|interface\d?)\.music\.163\.com/x?e?api/link/page/discovery/resource/show,script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js,timeout=20,requires-body=true,binary-body-mode=true
+wyy4 = type=http-response,pattern=(?i)^https?://(ipv4|interface\d?)\.music\.163\.com/x?e?api/link/page/discovery/resource/show,script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js,timeout=20,requires-body=true,binary-body-mode=true
 
 # effect
-# http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/song\/play\/more\/list\/v\d script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20, tag=ne_effect
+# http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/song\/play\/more\/list\/v\d script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20, tag=ne_effect
 
 # 我的 MyPageBar ad
-wyres5 = type=http-response,pattern=(?i)^https?://(ipv4|interface\d?)\.music\.163\.com/x?e?api/link/position/show/resource,script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js,timeout=20,requires-body=true,binary-body-mode=true
+wyy5 = type=http-response,pattern=(?i)^https?://(ipv4|interface\d?)\.music\.163\.com/x?e?api/link/position/show/resource,script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js,timeout=20,requires-body=true,binary-body-mode=true
 
 # 显示未关注你
-wyres6 = type=http-response,pattern=(?i)^https?://(ipv4|interface\d?)\.music\.163\.com/x?e?api/user/follow/users/mixed/get,script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js,timeout=20,requires-body=true,binary-body-mode=true
+wyy6 = type=http-response,pattern=(?i)^https?://(ipv4|interface\d?)\.music\.163\.com/x?e?api/user/follow/users/mixed/get,script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js,timeout=20,requires-body=true,binary-body-mode=true
 
 # > 微信解除链接限制
 # hostname = weixin110.qq.com, security.wechat.com
